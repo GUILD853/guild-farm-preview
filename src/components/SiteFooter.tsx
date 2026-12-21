@@ -13,7 +13,7 @@ import { common } from "@/content/common";
  * ■ 見出しの文言 … src/content/common.ts の footer
  *
  * ■ Contact 欄は2導線です（2026-09-16 最終回遊QA）
- *   「滞在を申し込む」＝Googleフォーム（外部サイト・別タブ）／
+ *   「プランを選んで申し込む」＝/plans/（サイト内。2026-12-21 変更）／
  *   「滞在について相談する」＝メール。相談だけが最終行動に見えないようにしています。
  *
  * ※ スマホでは画面下に固定CTAバー（StickyCtaBar）が出るため、

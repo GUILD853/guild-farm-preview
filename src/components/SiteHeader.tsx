@@ -36,8 +36,8 @@ function normalize(path: string): string {
  *   ・HOME（/）だけは、HERO写真の上に透明で重なり、少しスクロールすると生成りになります。
  *   ・下層ページはHERO写真がないため、最初から生成りの背景です。
  * ■ ナビ
- *   ・PC（1160px以上）は6項目を横に並べ、右端に「滞在を申し込む」のボタン（1つだけ）。
- *   ・1160px未満（スマホ・タブレット・小さめのノートPC）はハンバーガー。
+ *   ・PC（1220px以上）は6項目を横に並べ、右端に「プランを選んで申し込む」のボタン（1つだけ）。
+ *   ・1220px未満（スマホ・タブレット・小さめのノートPC）はハンバーガー。
  *     開くと深緑の面に、明朝の大きな日本語ラベルが並びます。
  * ■ 項目 … src/config/site.ts の navItems
  */
@@ -118,14 +118,15 @@ export function SiteHeader() {
         </Link>
 
         {/* PCの横並びナビ。
-            ⚠ 切替は lg（1024px）ではなく min-[1160px] です（2026-09-16 QA）。
+            ⚠ 切替は lg（1024px）ではなく min-[1220px] です（2026-09-16 QA。
+               2026-12-21、ボタンの文言が長くなったので 1160px から上げました）。
               ナビ6項目の実測幅は合計577px。ロゴ147px＋申し込みボタン164px＋
               左右の余白80px＋項目間の間隔を足すと、gap-6 でも約1120px必要で、
               1024pxではボタンが画面右へはみ出していました。
-              1160px未満はハンバーガーに切り替えます。
+              1220px未満はハンバーガーに切り替えます。
               項目や文言を増やしたら、この数値を上げてください。 */}
-        <nav aria-label="メインメニュー" className="hidden min-[1160px]:block">
-          {/* 1160〜1279px は gap-6（間隔を詰めて収める）／1280px以上は従来どおり gap-8 */}
+        <nav aria-label="メインメニュー" className="hidden min-[1220px]:block">
+          {/* 1220〜1279px は gap-6（間隔を詰めて収める）／1280px以上は従来どおり gap-8 */}
           <ul className="flex items-center gap-6 xl:gap-8">
             {navItems.map((item) => {
               const current = normalize(pathname) === normalize(item.href);
@@ -198,7 +199,7 @@ export function SiteHeader() {
             aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"}
             onClick={() => setOpenedOn(menuOpen ? null : pathname)}
             className={cn(
-              "-mr-1 flex h-10 w-10 items-center justify-center min-[1160px]:hidden",
+              "-mr-1 flex h-10 w-10 items-center justify-center min-[1220px]:hidden",
               onDark ? "text-paper" : "text-ink",
             )}
           >
@@ -231,7 +232,7 @@ export function SiteHeader() {
         id="site-menu"
         hidden={!menuOpen}
         className={cn(
-          "fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-forest text-paper md:top-20 min-[1160px]:hidden",
+          "fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-forest text-paper md:top-20 min-[1220px]:hidden",
           !menuOpen && "hidden",
         )}
       >

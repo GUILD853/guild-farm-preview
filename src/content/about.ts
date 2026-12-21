@@ -244,7 +244,7 @@ export const about = {
     ],
     cta: "滞在について相談する",
     /** 副CTA。リンク先は applyHref（Googleフォーム・外部サイト）です（2026-09-16） */
-    secondary: "滞在を申し込む",
+    secondary: "プランを選んで申し込む",
     note: "時期や期間が決まっていないままで大丈夫です。事前の相談や面談は必須ではありません。",
     next: { label: "次に読む: 松井について", href: "/owner/" },
   },

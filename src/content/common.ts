@@ -39,7 +39,7 @@ export const common = {
    * ⚠ 375px に収まる長さにしてください。料金の数字は出しません。 */
   stickyBar: {
     /** 主CTA。リンク先は src/config/site.ts の applyHref（/plans/ のプラン比較） */
-    apply: "滞在を申し込む",
+    apply: "プランを選んで申し込む",
     /** 副CTA。リンク先は contactHref（メール） */
     consult: "相談する",
   },
@@ -54,7 +54,7 @@ export const common = {
     /** Contact 欄の2つの導線に添えるラベル。
      *  ⚠ 2026-12-21：申し込みフォームがプランごとに3本に分かれ、
      *    リンク先が /plans/ になったため「（Googleフォーム）」を外しました。 */
-    applyLabel: "滞在を申し込む（プランを選ぶ）",
+    applyLabel: "プランを選んで申し込む",
     consultLabel: "滞在について相談する（メール）",
   },
 
