@@ -47,6 +47,9 @@
  *   next.config.ts が trailingSlash: true なので、末尾スラッシュ付きで書きます。
  */
 
+/** 申し込みフォームのURL（プランごと）。正の値は src/config/site.ts にあります。 */
+import { applyFormHref } from "@/config/site";
+
 /** 次のページへ送るテキストリンク1本ぶん */
 export type PlansLink = {
   label: string;
@@ -694,6 +697,9 @@ export const plans = {
       "1名から5名まで受け入れています。人数は宿の空き状況によります。",
       "雨の日は、畑の予定はお休みになります。",
     ],
+    /** 申し込みフォーム（Googleフォーム・外部サイト）。URLは src/config/site.ts の
+     *  price.plans.week.applyFormUrl が正です。2026-12-21 追加。 */
+    apply: { label: "5泊6日を申し込む", href: applyFormHref.week },
     link: { label: "詳しい過ごし方を見る", href: "/life/" },
   },
 
@@ -737,6 +743,8 @@ export const plans = {
       extraNote: "部屋によって差額が変わります",
       note: "希望の時期とあわせて、お問い合わせのときにご相談ください。",
     },
+    /** 申し込みフォーム（Googleフォーム・外部サイト）。2026-12-21 追加。 */
+    apply: { label: "1ヶ月滞在を申し込む", href: applyFormHref.month },
     link: { label: "詳しい過ごし方を見る", href: "/life/" },
   },
 
@@ -798,10 +806,9 @@ export const plans = {
       "お支払いはお振込です。当日のお申し込みに限り、現地で現金でも承ります。",
       "愛媛県の農林漁家民宿として営業しています。",
     ],
-    link: {
-      label: "一棟貸しを申し込む",
-      href: "https://forms.gle/9jmZhGb3qEY9QPPG9",
-    },
+    /** 2026-12-21：ほかの2プランと同じく、申し込みは apply（ボタン）にそろえました。
+     *  短縮URLから正式URLに置き換えています（行き先は同じフォームです）。 */
+    apply: { label: "一棟貸しを申し込む", href: applyFormHref.night },
   },
 
   /** ---------------- 05 暮らす場所 ----------------

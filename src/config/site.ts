@@ -70,6 +70,9 @@ export const siteConfig = {
         price: 85300,
         /** 滞在先の呼称は「今市シェアハウス（道後エリア）」で全ページ統一しています */
         stay: "今市シェアハウス（道後エリア）",
+        /** 2026-12-21 追加。「GUILD Farm 1ヶ月滞在 お申し込み」フォーム */
+        applyFormUrl:
+          "https://docs.google.com/forms/d/e/1FAIpQLSe3F0OmAygvoKgLYH_IwclZFA-fE7YOY8L5rxkeqiXkcnLTxQ/viewform",
       },
       /** 5泊6日 */
       week: {
@@ -78,6 +81,9 @@ export const siteConfig = {
         stay: "三津浜エリアの宿",
         capacity: "1〜5名",
         note: "月曜イン・土曜アウト。週の限定はなし（空き状況による）",
+        /** 2026-12-21 追加。「GUILD Farm 5泊6日 お申し込み」フォーム */
+        applyFormUrl:
+          "https://docs.google.com/forms/d/e/1FAIpQLSePuFGYHV6y0saCr_5sz4vJ-h1HejhNPMdG5U6ttBBweWRbOQ/viewform",
       },
       /**
        * 梅津寺宿の一棟貸し。
@@ -101,7 +107,10 @@ export const siteConfig = {
         stay: "GUILD Farm 梅津寺宿（松山市梅津寺町）",
         capacity: "4名まで（2名さままで同額）",
         note: "曜日の限定なし・連泊は3泊まで。14時〜19時イン、10時アウト。年末年始（12/28〜1/7）休み",
-        applyFormUrl: "https://forms.gle/9jmZhGb3qEY9QPPG9",
+        /** 2026-12-21：短縮URL（forms.gle/9jmZhGb3qEY9QPPG9）から正式URLに置き換えました。
+         *   行き先は同じ「GUILD Farm 梅津寺宿 一棟貸し お申し込み」フォームです。 */
+        applyFormUrl:
+          "https://docs.google.com/forms/d/e/1FAIpQLSfHSEd3lvc9lBujsfRw_nsUT_-pg4vEFj1Ur089RzVS5QH9dg/viewform",
       },
       /** 滞在先のグレードアップ（1ヶ月滞在向け・部屋による追加料金） */
       upgrade: {
@@ -132,15 +141,13 @@ export const siteConfig = {
     /**
      * ---- 申し込み導線（「滞在を申し込む」CTA の行き先） ----
      *
-     * 正式な導線です（クライアント確定・2026-09-16）。チラシの「予約はGoogleフォーム」の
-     * 実URLをいただいたので、暫定のメール導線（件名「GUILD Farmの滞在申し込み」）は廃止しました。
-     *
-     * ⚠ 外部サイト（Googleフォーム）です。ボタン・リンクは Instagram と同じく
-     *   target="_blank" rel="noopener noreferrer" で開き、
-     *   「Googleフォームが開きます」の補足を添えてください（applyNote）。
+     * ⚠ 2026-12-21：ここに入れていた 1ヶ月滞在のGoogleフォームは、
+     *   受付を終了していました（開くと「このフォームは受付を終了しました」）。
+     *   いまは申し込みフォームがプランごとに3本あるため、1本のURLでは足りません。
+     *   サイト共通の「滞在を申し込む」は、プランを選べる /plans/#compare へ送り、
+     *   実際のフォームは price.plans.week / month / night の applyFormUrl から開きます。
+     *   → applyHref（このファイルの下のほう）を見てください。
      */
-    applyFormUrl:
-      "https://docs.google.com/forms/d/e/1FAIpQLSfFacZVGyQsPF3SjHJKzeJXb2BwH4dNhgseU-4r287ND22USQ/viewform",
   },
 
   social: {
@@ -171,8 +178,12 @@ export const siteConfig = {
   applyCtaLabel: "滞在を申し込む",
   /** 申し込みボタンの短縮版（スマホのヘッダー） */
   applyCtaLabelShort: "申し込む",
-  /** 外部フォームであることを示す補足。申し込みCTAの近くに小さく添えます */
-  applyNote: "Googleフォームが開きます",
+  /** 申し込みCTAの近くに小さく添える補足。
+   *  ⚠ 2026-12-21 変更：行き先が /plans/ になったため「Googleフォームが開きます」から差し替え。
+   *  プランごとのフォームを開くボタンの側では applyFormNote を使ってください。 */
+  applyNote: "プランごとの申し込みフォームへご案内します",
+  /** プランごとの申し込みボタン（/plans/）の下に添える補足 */
+  applyFormNote: "Googleフォームが開きます",
 } as const;
 
 /**
@@ -186,13 +197,21 @@ export const contactHref: string =
   )}`;
 
 /**
- * 「滞在を申し込む」ボタンのリンク先＝GoogleフォームのURL（正式導線）。
+ * 「滞在を申し込む」ボタンのリンク先。
  *
- * ⚠ 外部サイトです。http で始まるため CtaButton / TextLink が自動で
- *   target="_blank" rel="noopener noreferrer" を付けます（Instagram リンクと同じ設計）。
- *   文字の側の補足は siteConfig.applyNote を使ってください。
+ * ⚠ 2026-12-21 変更：申し込みフォームがプランごとに3本に分かれたため、
+ *   サイト共通のボタンは外部フォームではなく /plans/ の比較セクション（#compare）へ送ります。
+ *   そこから下に 5泊6日・1ヶ月・梅津寺宿 それぞれの申し込みボタンが並びます。
+ *   実際のGoogleフォームのURLは applyFormHref にまとめてあります。
  */
-export const applyHref: string = siteConfig.contact.applyFormUrl;
+export const applyHref: string = "/plans/#compare";
+
+/** プランごとの申し込みフォーム（外部サイト・Googleフォーム）。 */
+export const applyFormHref = {
+  week: siteConfig.price.plans.week.applyFormUrl,
+  month: siteConfig.price.plans.month.applyFormUrl,
+  night: siteConfig.price.plans.night.applyFormUrl,
+} as const;
 
 /** 「85,300円」のように、カンマ区切りの金額文字列を作ります */
 export const monthlyPriceText = `${siteConfig.price.monthly.toLocaleString("ja-JP")}円`;

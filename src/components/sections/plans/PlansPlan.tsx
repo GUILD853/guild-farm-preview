@@ -1,9 +1,11 @@
 import { Container } from "@/components/ui/Container";
 import { Photo } from "@/components/ui/Photo";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { CtaButton } from "@/components/ui/CtaButton";
 import { TextLink } from "@/components/ui/TextLink";
 import { plansPhotos } from "@/components/sections/plans/photos";
 import type { PlansLink, PlansPhotoKey } from "@/content/plans";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 /**
@@ -49,7 +51,14 @@ export type PlansPlanContent = {
   conditionsTitle: string;
   conditions: readonly string[];
   room?: PlanRoomChange;
-  link: PlansLink;
+  /**
+   * このプランの申し込みボタン。行き先は Googleフォーム（外部サイト）です。
+   * 2026-12-21 追加：申し込みフォームがプランごとに3本に分かれたため、
+   * プランの説明の直後に、そのプランのフォームを置いています。
+   */
+  apply?: PlansLink;
+  /** 次に読むページへのテキストリンク。無いプランでは出しません */
+  link?: PlansLink;
 };
 
 type PlansPlanProps = {
@@ -171,9 +180,24 @@ export function PlansPlan({ id, content, tone = "paper" }: PlansPlanProps) {
               </div>
             ) : null}
 
-            <div className="reveal mt-9">
-              <TextLink href={content.link.href}>{content.link.label}</TextLink>
-            </div>
+            {content.apply ? (
+              <div className="reveal mt-10">
+                <CtaButton href={content.apply.href} size="md">
+                  {content.apply.label}
+                </CtaButton>
+                <p className="mt-3 text-[0.75rem] text-ink-faint">
+                  {siteConfig.applyFormNote}
+                </p>
+              </div>
+            ) : null}
+
+            {content.link ? (
+              <div className="reveal mt-9">
+                <TextLink href={content.link.href}>
+                  {content.link.label}
+                </TextLink>
+              </div>
+            ) : null}
           </div>
         </div>
       </Container>
