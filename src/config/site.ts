@@ -216,6 +216,16 @@ export const applyFormHref = {
   night: siteConfig.price.plans.night.applyFormUrl,
 } as const;
 
+/**
+ * Google アナリティクス 4 の測定ID（G-から始まる文字列）。
+ *
+ * ⚠ ここには書きません。ビルドのときに環境変数 NEXT_PUBLIC_GA_ID で渡します
+ *   （.github/workflows/deploy.yml の「Build (static export)」の env）。
+ *   渡されていないときは計測タグを出しません（src/components/Analytics.tsx）。
+ *   測定IDはページのソースに出る公開の値なので、隠す必要はありません。
+ */
+export const gaMeasurementId: string = process.env.NEXT_PUBLIC_GA_ID ?? "";
+
 /** 「85,300円」のように、カンマ区切りの金額文字列を作ります */
 export const monthlyPriceText = `${siteConfig.price.monthly.toLocaleString("ja-JP")}円`;
 

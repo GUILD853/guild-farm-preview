@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StickyCtaBar } from "@/components/StickyCtaBar";
 import { RevealOnHash } from "@/components/RevealOnHash";
+import { Analytics } from "@/components/Analytics";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -121,6 +122,8 @@ export default function RootLayout({
         <StickyCtaBar />
         {/* アンカー着地時に .reveal を即時表示にする（白紙対策。RevealOnHash.tsx 参照） */}
         <RevealOnHash />
+        {/* Googleアナリティクス4。測定IDを渡したビルドのときだけタグが出ます */}
+        <Analytics />
         <script
           type="application/ld+json"
           // 構造化データは静的な定数のみを埋め込んでいます
