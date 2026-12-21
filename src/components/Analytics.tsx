@@ -5,10 +5,10 @@ import { gaMeasurementId } from "@/config/site";
  * Google アナリティクス 4（GA4）の計測タグ。
  *
  * ■ いつ出るか
- *   ビルドのときに環境変数 NEXT_PUBLIC_GA_ID（G-から始まる測定ID）が渡されているときだけ、
- *   このタグを出します。渡されていなければ何も出しません（ローカルの npm run dev では
- *   .env.local に書かない限り計測されません）。
- *   測定IDは .github/workflows/deploy.yml の「Build (static export)」の env にあります。
+ *   測定ID（G-から始まる文字列）があるときだけ、このタグを出します。
+ *   測定IDは src/config/site.ts の gaMeasurementId にあります。
+ *   ⚠ ローカルの npm run dev でも計測されます。本番と混ぜたくないときは
+ *     .env.local に NEXT_PUBLIC_GA_ID="" と書いてください。
  *
  * ■ ページの移動をどう数えるか
  *   このサイトはページを移るときに読み込み直さない作りなので、

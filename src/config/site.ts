@@ -219,12 +219,17 @@ export const applyFormHref = {
 /**
  * Google アナリティクス 4 の測定ID（G-から始まる文字列）。
  *
- * ⚠ ここには書きません。ビルドのときに環境変数 NEXT_PUBLIC_GA_ID で渡します
- *   （.github/workflows/deploy.yml の「Build (static export)」の env）。
- *   渡されていないときは計測タグを出しません（src/components/Analytics.tsx）。
- *   測定IDはページのソースに出る公開の値なので、隠す必要はありません。
+ * 2026-12-21 に設定。Googleアカウント takohan31 の
+ * アカウント「一般社団法人GUILD」> プロパティ「GUILD Farm 公式サイト」。
+ * ストリームは https://ehimefarm.guild853.com の1本だけです。
+ *
+ * 測定IDはページのソースに出る公開の値なので、ここに直接書いて問題ありません
+ * （秘密の鍵ではありません）。
+ * 空文字にすると計測タグを出しません（src/components/Analytics.tsx）。
+ * ビルドのときに環境変数 NEXT_PUBLIC_GA_ID を渡すと、そちらが優先されます。
  */
-export const gaMeasurementId: string = process.env.NEXT_PUBLIC_GA_ID ?? "";
+export const gaMeasurementId: string =
+  process.env.NEXT_PUBLIC_GA_ID ?? "G-XPKN4LND91";
 
 /** 「85,300円」のように、カンマ区切りの金額文字列を作ります */
 export const monthlyPriceText = `${siteConfig.price.monthly.toLocaleString("ja-JP")}円`;
