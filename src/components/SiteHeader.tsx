@@ -168,12 +168,12 @@ export function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-2 md:gap-3">
           {/* ヘッダーのボタンは1つのままです（PCナビ6項目と両立させるため）。
-              行き先はGoogleフォーム＝外部サイトなので、別タブで開き ↗ を添えています。
-              相談導線はスマホ固定バー・フッター・各ページ末尾のCTA・/flow/ にあります。 */}
-          <a
+              ⚠ 2026-12-21：行き先が外部のGoogleフォームから、プランを選べる
+              /plans/#compare（サイト内）に変わったので、別タブ（target="_blank"）と
+              外部を表す ↗ をやめ、サイト内リンク（Link）にしました。
+              相談導線はスマホ固定バー・フッター・各ページ末尾のCTA・/flow/ にあります。 */
+          <Link
             href={applyHref}
-            target="_blank"
-            rel="noopener noreferrer"
             title={siteConfig.applyNote}
             className={cn(
               "whitespace-nowrap rounded-full px-4 py-2 text-[0.75rem] tracking-[0.05em] transition-colors duration-300 md:px-6 md:py-2.5 md:text-[0.82rem]",
@@ -186,9 +186,9 @@ export function SiteHeader() {
             <span className="sm:hidden">{siteConfig.applyCtaLabelShort}</span>
             <span className="hidden sm:inline">{siteConfig.applyCtaLabel}</span>
             <span aria-hidden="true" className="ml-1.5">
-              ↗
+              →
             </span>
-          </a>
+          </Link>
 
           {/* ハンバーガー（スマホ・タブレット） */}
           <button
@@ -293,15 +293,13 @@ export function SiteHeader() {
             </a>
           </div>
 
-          <a
+          <Link
             href={applyHref}
-            target="_blank"
-            rel="noopener noreferrer"
             className="mt-10 flex items-center justify-center gap-3 rounded-full bg-paper px-8 py-4 text-[0.95rem] tracking-[0.06em] text-clay"
           >
             {siteConfig.applyCtaLabel}
-            <span aria-hidden="true">↗</span>
-          </a>
+            <span aria-hidden="true">→</span>
+          </Link>
           <p className="mt-3 text-center text-[0.7rem] text-paper/55">
             {siteConfig.applyNote}
           </p>

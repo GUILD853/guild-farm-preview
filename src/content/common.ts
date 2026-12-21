@@ -35,10 +35,10 @@ export const common = {
   },
 
   /** ---------------- スマホ用 固定CTAバー ----------------
-   * 主＝申し込み（Googleフォーム）／副＝相談（メール）の2導線です。
+   * 主＝申し込み（/plans/ でプランを選ぶ）／副＝相談（フォーム）の2導線です。
    * ⚠ 375px に収まる長さにしてください。料金の数字は出しません。 */
   stickyBar: {
-    /** 主CTA。リンク先は src/config/site.ts の applyHref（Googleフォーム） */
+    /** 主CTA。リンク先は src/config/site.ts の applyHref（/plans/ のプラン比較） */
     apply: "滞在を申し込む",
     /** 副CTA。リンク先は contactHref（メール） */
     consult: "相談する",
@@ -51,8 +51,10 @@ export const common = {
     locationLabel: "Location",
     instagramLabel: "Instagram",
     copyright: "GUILD Farm",
-    /** Contact 欄の2つの導線に添えるラベル */
-    applyLabel: "滞在を申し込む（Googleフォーム）",
+    /** Contact 欄の2つの導線に添えるラベル。
+     *  ⚠ 2026-12-21：申し込みフォームがプランごとに3本に分かれ、
+     *    リンク先が /plans/ になったため「（Googleフォーム）」を外しました。 */
+    applyLabel: "滞在を申し込む（プランを選ぶ）",
     consultLabel: "滞在について相談する（メール）",
   },
 

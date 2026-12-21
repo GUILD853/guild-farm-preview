@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { applyHref, contactHref } from "@/config/site";
 import { common } from "@/content/common";
@@ -69,16 +70,15 @@ export function StickyCtaBar() {
       )}
     >
       <div className="flex items-stretch bg-clay pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
-        <a
+        {/* 2026-12-21：行き先が /plans/（サイト内）になったので別タブをやめました */}
+        <Link
           href={applyHref}
-          target="_blank"
-          rel="noopener noreferrer"
           tabIndex={visible ? undefined : -1}
           className="flex flex-1 items-center justify-center gap-1.5 py-2 pl-4 pr-3 text-[0.9rem] tracking-[0.04em] text-paper"
         >
           {common.stickyBar.apply}
-          <span aria-hidden="true">↗</span>
-        </a>
+          <span aria-hidden="true">→</span>
+        </Link>
 
         <span aria-hidden="true" className="my-2 w-px bg-paper/30" />
 

@@ -61,16 +61,15 @@ export function SiteFooter() {
               </p>
               <ul className="mt-5 space-y-3">
                 <li>
-                  {/* 主導線。Googleフォーム（外部サイト）なので別タブで開きます */}
-                  <a
+                  {/* 主導線。2026-12-21、行き先をプランを選べる /plans/ に変えたため
+                      サイト内リンクにしました（以前は外部のGoogleフォーム） */}
+                  <Link
                     href={applyHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="text-[0.875rem] text-paper/85 transition-opacity duration-300 hover:opacity-60"
                   >
                     {common.footer.applyLabel}
-                    <span aria-hidden="true"> ↗</span>
-                  </a>
+                    <span aria-hidden="true"> →</span>
+                  </Link>
                 </li>
                 <li>
                   <a
