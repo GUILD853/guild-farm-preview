@@ -171,7 +171,7 @@ export function SiteHeader() {
               ⚠ 2026-12-21：行き先が外部のGoogleフォームから、プランを選べる
               /plans/#compare（サイト内）に変わったので、別タブ（target="_blank"）と
               外部を表す ↗ をやめ、サイト内リンク（Link）にしました。
-              相談導線はスマホ固定バー・フッター・各ページ末尾のCTA・/flow/ にあります。 */
+              相談導線はスマホ固定バー・フッター・各ページ末尾のCTA・/flow/ にあります。 */}
           <Link
             href={applyHref}
             title={siteConfig.applyNote}
