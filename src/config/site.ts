@@ -297,8 +297,16 @@ export const translateLabel = "English";
  *   calendarId を空文字にすると、サイトからカレンダーの節ごと消えます。
  */
 export const availability: { calendarId: string; timeZone: string } = {
-  /** 公開用カレンダーのID。空にすると /plans/ のカレンダーの節を出しません */
-  calendarId: "",
+  /**
+   * 公開用カレンダーのID。空にすると /plans/ のカレンダーの節を出しません。
+   *
+   * 2026-12-23 作成。Googleカレンダー「GUILD Farm 空き状況（公開用）」。
+   * 中身は予約台帳のプログラム（空き状況.gs）が1時間おきに作り直しています。
+   * 入る予定は「【梅津寺宿】ご予約済み」「【三津浜】ご予約済み」だけで、お名前は入りません。
+   * このIDは一般公開しているカレンダーのものなので、ここに書いて問題ありません。
+   */
+  calendarId:
+    "86fed3388d10129cf5e50a5fe36d2c086c0ea6da46757f507a14c485e04d92ea@group.calendar.google.com",
   /** 表示する時間帯 */
   timeZone: "Asia/Tokyo",
 };
