@@ -164,6 +164,24 @@ export const siteConfig = {
       handle: "@guild853",
       url: "https://note.com/guild853",
     },
+    /**
+     * LINE公式アカウント（2026-12-23 追加）。
+     *
+     * ベーシックID @jqa2753u。url は「友だち追加」の公開ページです。
+     * パソコンで開くとQRコード、スマホで開くとLINEアプリが立ち上がります。
+     * ⚠ page.line.me のあとに @ は付けません（@ を付けると404になります）。
+     *
+     * 使いどころ：迷っている方の相談の入口。
+     * メール・フォームは「申し込みの手続き」、LINEは「決める前の相談」です。
+     */
+    line: {
+      handle: "@jqa2753u",
+      url: "https://page.line.me/jqa2753u",
+      /** ボタンに出す文言 */
+      label: "LINEで相談する",
+      /** 返信の目安。LINE公式アカウントの運用として松井さんが返します */
+      reply: "翌日までにお返事します",
+    },
   },
 
   /** 相談CTAの文言（「入居」は使いません） */
@@ -230,6 +248,60 @@ export const applyFormHref = {
  */
 export const gaMeasurementId: string =
   process.env.NEXT_PUBLIC_GA_ID ?? "G-XPKN4LND91";
+
+/**
+ * 「LINEで相談する」ボタンのリンク先（外部サイト）。
+ */
+export const lineHref: string = siteConfig.social.line.url;
+
+/**
+ * 英語で読むためのリンク（Google翻訳）。
+ *
+ * ■ なぜ翻訳ページなのか（2026-12-23）
+ *   英語のページを別に作ると、日本語を直すたびに2か所を直すことになり、
+ *   そのうち中身がずれます。いまは英語の問い合わせがまだ少ないので、
+ *   Googleの翻訳ページへ送る形にしています。ページを増やさず、
+ *   日本語を直せば英語も自動で追いつきます。
+ *
+ * ■ 仕組み
+ *   ehimefarm.guild853.com → ehimefarm-guild853-com.translate.goog
+ *   （ドメインの「.」を「-」に置き換えるのがGoogleの決まりです）
+ *   _x_tr_sl=ja（元の言語）/ _x_tr_tl=en（訳す言語）/ _x_tr_hl=en（画面の言語）
+ *
+ * ⚠ 機械翻訳なので、言い回しは完全ではありません。
+ *   申し込みフォーム（Googleフォーム）はこの翻訳の外なので、日本語のまま開きます。
+ *   そのことは /flow/ のよくある質問に書いています。
+ * ⚠ 本番ドメインを変えたら、ここの文字列も合わせて直してください。
+ */
+export const translateHref: string =
+  "https://ehimefarm-guild853-com.translate.goog/?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en";
+
+/** ヘッダー・フッターに出す英語リンクの文言 */
+export const translateLabel = "English";
+
+/**
+ * 空き状況カレンダー（Googleカレンダーの埋め込み）。
+ *
+ * ■ 何を出しているか（2026-12-23）
+ *   予約台帳（Googleスプレッドシート）とつながった
+ *   **公開用のカレンダー**を埋め込んでいます。
+ *   予定の名前は「ご予約済み」だけで、**お客さまのお名前は出ません**。
+ *
+ * ⚠ マイページに出ている予約カレンダーは、そのままでは埋め込めません。
+ *   あちらは松井さんご本人のカレンダーで、予定の名前にお客さまのお名前が
+ *   入っています（例「【梅津寺宿】〇〇 さま　大人2名（1泊）」）。
+ *   公開すると宿泊者のお名前が誰でも見られる状態になるため、
+ *   お名前の入らない公開用カレンダーを別に作って、そちらを出しています。
+ *
+ * ■ 止めかた
+ *   calendarId を空文字にすると、サイトからカレンダーの節ごと消えます。
+ */
+export const availability: { calendarId: string; timeZone: string } = {
+  /** 公開用カレンダーのID。空にすると /plans/ のカレンダーの節を出しません */
+  calendarId: "",
+  /** 表示する時間帯 */
+  timeZone: "Asia/Tokyo",
+};
 
 /** 「85,300円」のように、カンマ区切りの金額文字列を作ります */
 export const monthlyPriceText = `${siteConfig.price.monthly.toLocaleString("ja-JP")}円`;

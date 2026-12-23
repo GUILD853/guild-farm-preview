@@ -55,7 +55,13 @@ export const common = {
      *  ⚠ 2026-12-21：申し込みフォームがプランごとに3本に分かれ、
      *    リンク先が /plans/ になったため「（Googleフォーム）」を外しました。 */
     applyLabel: "プランを選んで申し込む",
-    consultLabel: "滞在について相談する（メール）",
+    /** ⚠ 2026-12-23 修正：行き先はメールではなくお問い合わせフォームです
+     *   （site.ts の contact.formUrl）。実態と文言が食い違っていました。 */
+    consultLabel: "滞在について相談する（フォーム）",
+    /** 2026-12-23 追加。迷っている方の相談はLINEにまとめました */
+    lineLabel: "LINEで相談する",
+    /** 2026-12-23 追加。Google翻訳の英語ページへ */
+    englishLabel: "English (Google Translate)",
   },
 
   /** ---------------- JOURNAL / INSTAGRAM ----------------

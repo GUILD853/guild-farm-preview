@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { applyHref, contactHref, navItems, siteConfig } from "@/config/site";
+import {
+  applyHref,
+  contactHref,
+  lineHref,
+  navItems,
+  siteConfig,
+  translateHref,
+} from "@/config/site";
 import { common } from "@/content/common";
 
 /**
@@ -12,9 +19,12 @@ import { common } from "@/content/common";
  * ■ Instagram    … src/config/site.ts の social.instagram
  * ■ 見出しの文言 … src/content/common.ts の footer
  *
- * ■ Contact 欄は2導線です（2026-09-16 最終回遊QA）
- *   「プランを選んで申し込む」＝/plans/（サイト内。2026-12-21 変更）／
- *   「滞在について相談する」＝メール。相談だけが最終行動に見えないようにしています。
+ * ■ Contact 欄の導線（2026-12-23 時点）
+ *   「プランを選んで申し込む」＝/plans/（サイト内・2026-12-21 変更）／
+ *   「LINEで相談する」＝LINE公式アカウント（迷っている方の入口・2026-12-23 追加）／
+ *   「滞在について相談する」＝お問い合わせフォーム。
+ *   相談だけが最終行動に見えないよう、申し込みを先頭に置いています。
+ *   いちばん下に英語（Google翻訳）のリンクを置いています。
  *
  * ※ スマホでは画面下に固定CTAバー（StickyCtaBar）が出るため、
  *   下側に余分な余白を取って、リンクが隠れないようにしています。
@@ -72,6 +82,22 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
+                  {/* 迷っている方の入口。LINEは「決める前の相談」、
+                      フォームは「申し込みの手続き」と役割を分けています */}
+                  <a
+                    href={lineHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[0.875rem] text-paper/85 transition-opacity duration-300 hover:opacity-60"
+                  >
+                    {common.footer.lineLabel}
+                    <span aria-hidden="true"> →</span>
+                  </a>
+                  <span className="mt-1 block text-[0.72rem] text-paper/55">
+                    {siteConfig.social.line.reply}
+                  </span>
+                </li>
+                <li>
                   <a
                     href={contactHref}
                     className="text-[0.875rem] text-paper/85 transition-opacity duration-300 hover:opacity-60"
@@ -121,9 +147,21 @@ export function SiteFooter() {
           <p className="numeral text-[0.7rem] tracking-[0.08em] text-paper/60">
             © {year} {common.footer.copyright}
           </p>
-          <p className="text-[0.7rem] tracking-[0.1em] text-paper/60">
-            {siteConfig.location.region} — {siteConfig.location.area}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href={translateHref}
+              lang="en"
+              hrefLang="en"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label-en text-[0.7rem] tracking-[0.1em] text-paper/70 transition-opacity duration-300 hover:opacity-60"
+            >
+              {common.footer.englishLabel}
+            </a>
+            <p className="text-[0.7rem] tracking-[0.1em] text-paper/60">
+              {siteConfig.location.region} — {siteConfig.location.area}
+            </p>
+          </div>
         </div>
       </Container>
     </footer>

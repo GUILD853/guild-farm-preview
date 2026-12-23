@@ -36,6 +36,30 @@ export type PlanRoomChange = {
   note: string;
 };
 
+/**
+ * 梅津寺宿の一棟貸しだけが持つ「人数・泊数ごとの合計金額」の表。
+ * 2026-12-23 追加（ティール株式会社のご提案資料 21ページ）。
+ *
+ * 一棟貸しは「一棟38,500円＋3名さまから+5,800円＋清掃費8,000円、
+ * 2泊以上は宿泊料20%引き」と条件が重なるため、文章だけでは
+ * いくらになるのか読み取れません。グループで検討する方は
+ * 「ひとりいくらか」で比べるので、その列を付けています。
+ */
+export type PlanRates = {
+  title: string;
+  lead: string;
+  /** 表の見出し（3列）。[ご利用, 合計, お一人さま1泊あたり] */
+  head: readonly string[];
+  rows: readonly {
+    use: string;
+    total: string;
+    each: string;
+    /** その行だけの補足（20%引き・BBQの料金など）。無い行では出しません */
+    note?: string;
+  }[];
+  note: string;
+};
+
 export type PlansPlanContent = {
   index: string;
   label: string;
@@ -51,6 +75,8 @@ export type PlansPlanContent = {
   conditionsTitle: string;
   conditions: readonly string[];
   room?: PlanRoomChange;
+  /** 人数・泊数ごとの合計金額の表（いまは梅津寺宿の一棟貸しだけ） */
+  rates?: PlanRates;
   /**
    * このプランの申し込みボタン。行き先は Googleフォーム（外部サイト）です。
    * 2026-12-21 追加：申し込みフォームがプランごとに3本に分かれたため、
@@ -176,6 +202,67 @@ export function PlansPlan({ id, content, tone = "paper" }: PlansPlanProps) {
 
                 <p className="mt-4 text-[0.8rem] leading-[2] text-ink-faint">
                   {content.room.note}
+                </p>
+              </div>
+            ) : null}
+
+            {/* 人数・泊数ごとの合計金額（一棟貸しだけ）。
+                受け入れの条件を読んだ直後＝「結局いくら?」が出てくる位置です。
+                スマホでは横スクロールさせます（3列を縦積みにすると
+                「合計」と「お一人あたり」の対応が読み取れなくなるため）。 */}
+            {content.rates ? (
+              <div className="reveal mt-10 bg-paper px-5 py-7 md:px-8 md:py-8">
+                <h3 className="heading-item text-ink">{content.rates.title}</h3>
+                <p className="mt-4 text-[0.88rem] leading-[2.05] text-ink-soft">
+                  {content.rates.lead}
+                </p>
+
+                <div className="mt-6 overflow-x-auto">
+                  <table className="w-full min-w-[26rem] border-collapse text-left">
+                    <thead>
+                      <tr className="border-b border-clay/30">
+                        {content.rates.head.map((cell, i) => (
+                          <th
+                            key={cell}
+                            scope="col"
+                            className={
+                              "py-3 text-[0.72rem] font-normal tracking-[0.08em] text-ink-faint " +
+                              (i === 0 ? "" : "text-right")
+                            }
+                          >
+                            {cell}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {content.rates.rows.map((row) => (
+                        <tr key={row.use} className="border-b border-sand">
+                          <th
+                            scope="row"
+                            className="py-4 pr-4 text-[0.85rem] font-normal leading-[1.9] text-ink-soft"
+                          >
+                            {row.use}
+                            {row.note ? (
+                              <span className="mt-1 block text-[0.72rem] leading-[1.8] text-ink-faint">
+                                {row.note}
+                              </span>
+                            ) : null}
+                          </th>
+                          <td className="numeral whitespace-nowrap py-4 pl-3 text-right text-[1rem] leading-[1.6] text-clay">
+                            {row.total}
+                          </td>
+                          <td className="numeral whitespace-nowrap py-4 pl-3 text-right text-[0.85rem] leading-[1.6] text-ink-soft">
+                            {row.each}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <p className="mt-5 text-[0.78rem] leading-[2] text-ink-faint">
+                  {content.rates.note}
                 </p>
               </div>
             ) : null}

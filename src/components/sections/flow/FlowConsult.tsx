@@ -1,8 +1,9 @@
 import { Container } from "@/components/ui/Container";
+import { CtaButton } from "@/components/ui/CtaButton";
 import { LeafIcon } from "@/components/ui/LeafIcon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
-import { contactHref } from "@/config/site";
+import { contactHref, lineHref, siteConfig } from "@/config/site";
 import { flow } from "@/content/flow";
 import { phrase } from "@/lib/jp";
 
@@ -59,7 +60,27 @@ export function FlowConsult() {
           ))}
         </ul>
 
-        <div className="reveal mt-12 border-t border-sand pt-8">
+        {/* 相談の入口は2つ。LINE＝ひとこと聞く／フォーム＝きちんと相談する。
+            2026-12-23 追加（松井さんの指示）。LINEを先に置いているのは、
+            「迷っている人はLINEへ」という決めごとによるものです。 */}
+        <div className="reveal mt-12 border-t border-sand pt-10">
+          <h4 className="heading-jp text-[1.05rem] text-ink md:text-[1.15rem]">
+            {flow.consult.line.title}
+          </h4>
+          <p className="mt-4 max-w-[34em] text-[0.9rem] leading-[2.05] text-ink-soft">
+            {flow.consult.line.text}
+          </p>
+          <div className="mt-6">
+            <CtaButton href={lineHref} variant="outline" size="md">
+              {siteConfig.social.line.label}
+            </CtaButton>
+            <p className="mt-3 text-[0.75rem] text-ink-faint">
+              {siteConfig.social.line.reply}（LINE {siteConfig.social.line.handle}）
+            </p>
+          </div>
+        </div>
+
+        <div className="reveal mt-10 border-t border-sand pt-8">
           <TextLink href={contactHref} size="lg">
             {flow.consult.cta}
           </TextLink>

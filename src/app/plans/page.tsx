@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { PlansCalendar } from "@/components/sections/plans/PlansCalendar";
 import { PlansCompare } from "@/components/sections/plans/PlansCompare";
 import { PlansCosts } from "@/components/sections/plans/PlansCosts";
 import { PlansDecide } from "@/components/sections/plans/PlansDecide";
@@ -8,6 +9,7 @@ import { PlansFaq } from "@/components/sections/plans/PlansFaq";
 import { PlansIncluded } from "@/components/sections/plans/PlansIncluded";
 import { PlansLifestyle } from "@/components/sections/plans/PlansLifestyle";
 import { PlansPlan } from "@/components/sections/plans/PlansPlan";
+import { PlansPolicy } from "@/components/sections/plans/PlansPolicy";
 import { PlansStays } from "@/components/sections/plans/PlansStays";
 import { applyHref, contactHref, siteConfig } from "@/config/site";
 import { plans } from "@/content/plans";
@@ -78,10 +80,15 @@ export default function PlansPage() {
         lead={plans.header.lead}
       />
       <PlansCompare />
+      {/* 料金の表のすぐ下に、3プラン共通の決まりごと（締切・支払い・キャンセル）。
+          2026-12-23・松井さんの指示。位置を動かさないでください。 */}
+      <PlansPolicy />
       <PlansLifestyle />
       <PlansPlan id="week" content={plans.week} tone="paper" />
       <PlansPlan id="month" content={plans.month} tone="cream" />
       <PlansPlan id="night" content={plans.night} tone="paper" />
+      {/* 空き状況のカレンダー。site.ts の availability.calendarId が空のときは出ません */}
+      <PlansCalendar />
       <PlansStays />
       <PlansIncluded />
       <PlansCosts />

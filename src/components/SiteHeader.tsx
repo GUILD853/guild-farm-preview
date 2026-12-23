@@ -3,7 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { applyHref, contactHref, navItems, siteConfig } from "@/config/site";
+import {
+  applyHref,
+  contactHref,
+  lineHref,
+  navItems,
+  siteConfig,
+  translateHref,
+  translateLabel,
+} from "@/config/site";
 import { common } from "@/content/common";
 import { cn } from "@/lib/cn";
 
@@ -168,6 +176,26 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 md:gap-3">
+          {/* 英語で読む（Google翻訳）。2026-12-23 追加。
+              ⚠ ページを増やさず、Googleの翻訳ページへ送っています。理由は
+                 src/config/site.ts の translateHref のコメントに書いています。
+              ⚠ 幅はおよそ34pxです。PCナビ6項目＋申し込みボタンと同じ行に並ぶので、
+                 ここに文字を足すときは min-[1220px] の数値も見直してください。 */}
+          <a
+            href={translateHref}
+            lang="en"
+            hrefLang="en"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Read this site in English (Google Translate)"
+            className={cn(
+              "label-en whitespace-nowrap px-1 text-[0.68rem] tracking-[0.08em] transition-opacity duration-300 hover:opacity-60 md:text-[0.72rem]",
+              onDark ? "text-paper/85" : "text-ink-soft",
+            )}
+          >
+            {translateLabel}
+          </a>
+
           {/* ヘッダーのボタンは1つのままです（PCナビ6項目と両立させるため）。
               ⚠ 2026-12-21：行き先が外部のGoogleフォームから、プランを選べる
               /plans/#compare（サイト内）に変わったので、別タブ（target="_blank"）と
@@ -287,10 +315,29 @@ export function SiteHeader() {
               </span>
             </a>
             <a
+              href={lineHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-[0.85rem] text-paper/75"
+            >
+              {siteConfig.social.line.label}{" "}
+              <span className="numeral">{siteConfig.social.line.handle}</span>
+            </a>
+            <a
               href={`mailto:${siteConfig.contact.email}`}
               className="block break-all text-[0.85rem] text-paper/75"
             >
               {siteConfig.contact.email}
+            </a>
+            <a
+              href={translateHref}
+              lang="en"
+              hrefLang="en"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label-en block text-[0.75rem] tracking-[0.08em] text-paper/75"
+            >
+              {common.footer.englishLabel}
             </a>
           </div>
 
