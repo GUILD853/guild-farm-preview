@@ -198,23 +198,23 @@ export const images = {
   /** 松井さん本人の写真（2026-09-17 ご提供。移住したてのころ／大阪時代） */
   ownerProfile: {
     src: "/images/owner-profile.jpg",
-    alt: "畑でレモンを手に笑う松井さん",
+    alt: "畑でレモンを手に笑う松井",
   },
   ownerKaki: {
     src: "/images/owner-ehime-kaki.jpg",
-    alt: "柿の木の下で笑う松井さん（移住したてのころ）",
+    alt: "柿の木の下で笑う松井（移住したてのころ）",
   },
   ownerPlanting: {
     src: "/images/owner-ehime-planting.jpg",
-    alt: "畑で苗を植える松井さん（移住したてのころ）",
+    alt: "畑で苗を植える松井（移住したてのころ）",
   },
   ownerStraw: {
     src: "/images/owner-ehime-straw.jpg",
-    alt: "稲わらの山に寝転んで笑う松井さん（移住したてのころ）",
+    alt: "稲わらの山に寝転んで笑う松井（移住したてのころ）",
   },
   ownerTakoyaki: {
     src: "/images/owner-osaka-takoyaki.jpg",
-    alt: "大阪でたこ焼きを焼いていたころの松井さん",
+    alt: "大阪でたこ焼きを焼いていたころの松井",
   },
 
   /** 7. JOURNAL / INSTAGRAM（正方形6枚） */
