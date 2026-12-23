@@ -158,8 +158,8 @@ export const pages = {
       },
       {
         index: "03",
-        en: "Five Years",
-        title: "うまくいかなかった、5年間。",
+        en: "Seven Years",
+        title: "うまくいかなかった、7年間。",
         summary: "生産性と、木々と、価格のこと。",
       },
       {
@@ -172,7 +172,7 @@ export const pages = {
         index: "05",
         en: "The Village",
         title: "東北と、19世帯の集落での暮らし。",
-        summary: "2011年4月と、10年前のこと。",
+        summary: "2011年4月と、2013年のこと。",
       },
       {
         index: "06",
