@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
-import { applyHref, contactHref, siteConfig } from "@/config/site";
+import { applyHref, lineHref, siteConfig } from "@/config/site";
 import { flow } from "@/content/flow";
 import { phrase } from "@/lib/jp";
 
@@ -13,7 +13,8 @@ import { phrase } from "@/lib/jp";
  * そのため、2つの入口は**同格に並べていません**。
  *
  * ・A 滞在を決めている方 … 主CTA（テラコッタのボタン）。リンク先は applyHref
- * ・B まず話を聞いてみたい方 … 副CTA（テキストリンク）。リンク先は contactHref
+ * ・B まず話を聞いてみたい方 … 副CTA（テキストリンク）。リンク先は LINE 公式アカウント
+ *   （2026-12-23、お問い合わせフォームから変更。松井の指示）
  *
  * ⚠ 見た目で差を付けているのは意図的です。
  *   2つを同じボタンで並べると「どちらかを選ばないと進めない」ように見え、
@@ -67,7 +68,11 @@ export function FlowEntries() {
             {consult.text}
           </p>
           <p className="mt-6">
-            <TextLink href={contactHref}>{consult.cta}</TextLink>
+            <TextLink href={lineHref}>{siteConfig.social.line.label}</TextLink>
+          </p>
+          {/* 返信の目安。ほかのLINE導線と同じ書き方にそろえています */}
+          <p className="mt-3 text-[0.75rem] text-ink-faint">
+            {siteConfig.social.line.reply}（LINE {siteConfig.social.line.handle}）
           </p>
         </div>
       </Container>
