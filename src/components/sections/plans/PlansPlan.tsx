@@ -96,6 +96,10 @@ type PlansPlanProps = {
 };
 
 export function PlansPlan({ id, content, tone = "paper" }: PlansPlanProps) {
+  /* いったん定数に取り出します。content.rates のままだと、下の map の中では
+     「ある」と判定した結果が引き継がれず、毎回「ないかもしれない」扱いになるためです。 */
+  const rates = content.rates;
+
   return (
     <section
       id={id}
@@ -208,61 +212,56 @@ export function PlansPlan({ id, content, tone = "paper" }: PlansPlanProps) {
 
             {/* 人数・泊数ごとの合計金額（一棟貸しだけ）。
                 受け入れの条件を読んだ直後＝「結局いくら?」が出てくる位置です。
-                スマホでは横スクロールさせます（3列を縦積みにすると
-                「合計」と「お一人あたり」の対応が読み取れなくなるため）。 */}
-            {content.rates ? (
+
+                ⚠ 3列の表（ご利用／合計／お一人さま）にはしません。
+                  ここは本文側の列なので、PC（1024px）でも幅が376pxしかなく、
+                  表にすると3列目の「お一人さま1泊あたり」が切れて読めませんでした
+                  （2026-12-23 公開直後に実機で確認）。
+                  左に「ご利用」、右に「合計」と「お一人さま」を縦に重ねる形にして、
+                  スマホからPCまで同じ組み方で収まるようにしています。 */}
+            {rates ? (
               <div className="reveal mt-10 bg-paper px-5 py-7 md:px-8 md:py-8">
-                <h3 className="heading-item text-ink">{content.rates.title}</h3>
+                <h3 className="heading-item text-ink">{rates.title}</h3>
                 <p className="mt-4 text-[0.88rem] leading-[2.05] text-ink-soft">
-                  {content.rates.lead}
+                  {rates.lead}
                 </p>
 
-                <div className="mt-6 overflow-x-auto">
-                  <table className="w-full min-w-[26rem] border-collapse text-left">
-                    <thead>
-                      <tr className="border-b border-clay/30">
-                        {content.rates.head.map((cell, i) => (
-                          <th
-                            key={cell}
-                            scope="col"
-                            className={
-                              "py-3 text-[0.72rem] font-normal tracking-[0.08em] text-ink-faint " +
-                              (i === 0 ? "" : "text-right")
-                            }
-                          >
-                            {cell}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {content.rates.rows.map((row) => (
-                        <tr key={row.use} className="border-b border-sand">
-                          <th
-                            scope="row"
-                            className="py-4 pr-4 text-[0.85rem] font-normal leading-[1.9] text-ink-soft"
-                          >
-                            {row.use}
-                            {row.note ? (
-                              <span className="mt-1 block text-[0.72rem] leading-[1.8] text-ink-faint">
-                                {row.note}
-                              </span>
-                            ) : null}
-                          </th>
-                          <td className="numeral whitespace-nowrap py-4 pl-3 text-right text-[1rem] leading-[1.6] text-clay">
-                            {row.total}
-                          </td>
-                          <td className="numeral whitespace-nowrap py-4 pl-3 text-right text-[0.85rem] leading-[1.6] text-ink-soft">
-                            {row.each}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                <div className="mt-6 flex items-baseline justify-between border-b border-clay/30 pb-2 text-[0.7rem] tracking-[0.08em] text-ink-faint">
+                  <span>{rates.head[0]}</span>
+                  <span>{rates.head[1]}</span>
                 </div>
 
+                <ul>
+                  {rates.rows.map((row) => (
+                    <li
+                      key={row.use}
+                      className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1 border-b border-sand py-4"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-[0.85rem] leading-[1.9] text-ink-soft">
+                          {row.use}
+                        </p>
+                        {row.note ? (
+                          <p className="mt-1 text-[0.72rem] leading-[1.8] text-ink-faint">
+                            {row.note}
+                          </p>
+                        ) : null}
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <p className="numeral whitespace-nowrap text-[1.05rem] leading-[1.5] text-clay">
+                          {row.total}
+                        </p>
+                        <p className="mt-0.5 whitespace-nowrap text-[0.72rem] leading-[1.7] text-ink-faint">
+                          {rates.head[2]}{" "}
+                          <span className="numeral">{row.each}</span>
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+
                 <p className="mt-5 text-[0.78rem] leading-[2] text-ink-faint">
-                  {content.rates.note}
+                  {rates.note}
                 </p>
               </div>
             ) : null}

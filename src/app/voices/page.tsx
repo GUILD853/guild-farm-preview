@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { VoicesNext } from "@/components/sections/voices/VoicesNext";
 import { VoicesQuotes } from "@/components/sections/voices/VoicesQuotes";
+import { VoicesReviews } from "@/components/sections/voices/VoicesReviews";
 import { VoicesStories } from "@/components/sections/voices/VoicesStories";
 import { applyHref, siteConfig } from "@/config/site";
 import { pages } from "@/content/pages";
@@ -37,7 +38,8 @@ export const metadata: Metadata = {
  *   以前 docs/stories-plan.md に書いていた /stories/ の構想は、このページに統合しました。
  *
  * ■ いま置いているもの
- *   確認済みの3つの言葉だけです（matsui-story.txt の原文）。
+ *   確認済みの3つの言葉（matsui-story.txt の原文）と、
+ *   モニター体験アンケートに書いていただいた感想5件（原文・2026-12-23 追加）です。
  *   同じ3つが HOME（H-08）と /owner/（10 滞在した人の言葉）にもあります。
  *   いまサイトにある滞在者の声がこの3つしかないためで、意図した重複です。
  *   ストーリーが増えたら、HOME と /owner/ は抜粋のまま、
@@ -46,8 +48,9 @@ export const metadata: Metadata = {
  * ■ 並び
  *   —  PageHeader     滞在者の声 ／ リード2行（事実のみ）
  *   01 VoicesQuotes   3つの言葉（原文・明朝・1つずつ余白）＋注記＋写真1枚
+ *   02 VoicesReviews  モニター滞在の方の感想5件（アンケートの原文）
  *   -- VoicesStories  体験ストーリー。0件のあいだは、見出しごと出しません
- *   02 VoicesNext     /life/ と /owner/ への戻り導線
+ *   03 VoicesNext     /life/ と /owner/ への戻り導線
  *   —  ClosingCta     共通CTA（次に読む: /life/）
  *
  * ⚠ このページで絶対にやらないこと（クライアント確定）
@@ -71,6 +74,8 @@ export default function VoicesPage() {
       />
 
       <VoicesQuotes />
+      {/* 02 モニター滞在の方の感想5件（アンケートの原文・2026-12-23 追加） */}
+      <VoicesReviews />
       {/* stories が0件のあいだは、このコンポーネントが null を返します */}
       <VoicesStories />
       <VoicesNext />
