@@ -201,7 +201,7 @@ export const pages = {
         index: "10",
         en: "Voices",
         title: "滞在した人の言葉",
-        summary: "松井が直接聞いた言葉です。",
+        summary: "オーナーが直接聞いた言葉です。",
       },
       {
         index: "11",
@@ -372,20 +372,20 @@ export const pages = {
   voices: {
     metaTitle: "滞在者の声｜GUILD Farmで過ごした人の言葉",
     description:
-      "GUILD Farmに滞在した人が残していった言葉を、そのまま載せています。松井が直接聞いた言葉です。",
+      "GUILD Farmに滞在した人が残していった言葉を、そのまま載せています。オーナーが直接聞いた言葉です。",
     path: "/voices/",
     label: "Voices",
     title: "滞在者の声",
     lead: [
       "実際に滞在した人が残していった言葉を、そのまま載せています。",
-      "松井が直接聞いた言葉です。言い回しは変えていません。",
+      "オーナーが直接聞いた言葉です。言い回しは変えていません。",
     ],
     outline: [
       {
         index: "01",
         en: "Voices",
         title: "滞在した人の言葉",
-        summary: "松井が直接聞いた言葉です。",
+        summary: "オーナーが直接聞いた言葉です。",
         id: "quotes",
       },
       {
